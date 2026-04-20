@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scholary Search</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://unpkg.com/vis-network@9.1.9/dist/vis-network.min.js" defer></script>
+    <script src="./main.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="brand-block">
+          <h1>Scholary Search</h1>
+          <p>Fast academic web search with one large paper network.</p>
+        </div>
+
+        <div class="searchbar">
+          <input id="queryInput" type="text" value="protein structure prediction" placeholder="Enter keywords" />
+          <select id="kindSelect" aria-label="Result type">
+            <option value="all">All results</option>
+            <option value="papers">Papers only</option>
+            <option value="preprints">Preprints only</option>
+          </select>
+          <div class="date-group">
+            <label class="date-card" for="fromYearSelect">
+              <span>From</span>
+              <div class="date-pair">
+                <select id="fromMonthSelect" aria-label="From month"></select>
+                <select id="fromYearSelect" aria-label="From year"></select>
+              </div>
+            </label>
+            <label class="date-card" for="toYearSelect">
+              <span>To</span>
+              <div class="date-pair">
+                <select id="toMonthSelect" aria-label="To month"></select>
+                <select id="toYearSelect" aria-label="To year"></select>
+              </div>
+            </label>
+          </div>
+          <button id="searchButton" type="button">Search</button>
+        </div>
+
+        <div class="status-row">
+          <div id="statusText" class="status-text">Ready.</div>
+          <div id="summaryText" class="summary-text">Search to build one large connected graph with date filtering.</div>
+        </div>
+      </header>
+
+      <main class="content-grid">
+        <section class="graph-panel">
+          <div class="panel-header">
+            <span>Network</span>
+            <span class="legend">
+              <span class="legend-item"><span class="legend-shape preprint"></span>Preprint</span>
+              <span class="legend-item"><span class="legend-shape paper"></span>Paper</span>
+            </span>
+          </div>
+          <div id="network" class="network-canvas"></div>
+        </section>
+
+        <aside class="details-panel">
+          <h2>Details</h2>
+          <div id="detailsCard" class="details-card">
+            Click a node to inspect the paper and open the source link.
+          </div>
+        </aside>
+      </main>
+    </div>
+  </body>
+</html>
