@@ -19,7 +19,7 @@ class StaticHandler(http.server.SimpleHTTPRequestHandler):
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Serve the Scholary Search static app")
+    parser = argparse.ArgumentParser(description="Serve the Scientific Check static app")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8050)
     args = parser.parse_args()

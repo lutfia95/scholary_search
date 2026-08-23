@@ -3,35 +3,83 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Scholary Search</title>
+    <title>Scientific Check</title>
     <link rel="stylesheet" href="./styles.css" />
     <script src="https://unpkg.com/vis-network@9.1.9/dist/vis-network.min.js" defer></script>
     <script src="./main.js" defer></script>
   </head>
   <body>
-    <div class="page-shell">
+    <div class="app-shell">
       <header class="topbar">
-        <div class="brand-block">
-          <h1>Scholary Search</h1>
-          <p>Fast academic web search with one large paper network.</p>
+        <div class="brand-row">
+          <div>
+            <p class="eyebrow">Academic search</p>
+            <h1>Scientific Check</h1>
+          </div>
+          <div class="status-block">
+            <div id="statusText">Ready.</div>
+            <p id="summaryText">Search papers and preprints, then switch views to inspect results or an abstract network.</p>
+          </div>
         </div>
 
-        <div class="searchbar">
-          <input id="queryInput" type="text" value="protein structure prediction" placeholder="Enter keywords" />
-          <select id="kindSelect" aria-label="Result type">
-            <option value="all">All results</option>
-            <option value="papers">Papers only</option>
-            <option value="preprints">Preprints only</option>
-          </select>
-          <div class="date-group">
-            <label class="date-card" for="fromYearSelect">
+        <div class="search-grid">
+          <label class="field field-wide">
+            <span>Keywords</span>
+            <input id="queryInput" type="text" value="protein structure prediction" placeholder="gene analysis; genome; RNA sequencing" />
+          </label>
+
+          <label class="field">
+            <span>View</span>
+            <select id="viewSelect">
+              <option value="papers">Papers</option>
+              <option value="network">Network</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Show</span>
+            <select id="modeSelect">
+              <option value="all">Papers + preprints</option>
+              <option value="preprints">Preprints only</option>
+              <option value="published">Published only</option>
+              <option value="open">Open access only</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Sort</span>
+            <select id="sortSelect">
+              <option value="relevance">Relevance</option>
+              <option value="newest">Newest</option>
+              <option value="cited">Most cited</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Limit</span>
+            <select id="limitSelect">
+              <option value="25">25</option>
+              <option value="35" selected>35</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+              <option value="200">200</option>
+              <option value="300">300</option>
+              <option value="500">500</option>
+              <option value="1000">1000</option>
+              <option value="all">Show all</option>
+            </select>
+          </label>
+
+          <div class="date-range">
+            <label class="field">
               <span>From</span>
               <div class="date-pair">
                 <select id="fromMonthSelect" aria-label="From month"></select>
                 <select id="fromYearSelect" aria-label="From year"></select>
               </div>
             </label>
-            <label class="date-card" for="toYearSelect">
+
+            <label class="field">
               <span>To</span>
               <div class="date-pair">
                 <select id="toMonthSelect" aria-label="To month"></select>
@@ -39,33 +87,56 @@
               </div>
             </label>
           </div>
-          <button id="searchButton" type="button">Search</button>
-        </div>
 
-        <div class="status-row">
-          <div id="statusText" class="status-text">Ready.</div>
-          <div id="summaryText" class="summary-text">Search to build one large connected graph with date filtering.</div>
+          <div class="button-row">
+            <button id="searchButton" type="button" class="search-button">Search</button>
+            <button id="clearButton" type="button" class="ghost-button">Clear</button>
+          </div>
         </div>
       </header>
 
-      <main class="content-grid">
-        <section class="graph-panel">
-          <div class="panel-header">
-            <span>Network</span>
-            <span class="legend">
-              <span class="legend-item"><span class="legend-shape preprint"></span>Preprint</span>
-              <span class="legend-item"><span class="legend-shape paper"></span>Paper</span>
-            </span>
+      <main class="layout">
+        <section class="results-panel">
+          <div class="metrics-row">
+            <div class="metric">
+              <span id="resultCount">0</span>
+              <p>Results</p>
+            </div>
+            <div class="metric">
+              <span id="preprintCount">0</span>
+              <p>Preprints</p>
+            </div>
+            <div class="metric">
+              <span id="openAccessCount">0</span>
+              <p>Open access</p>
+            </div>
+            <div class="metric">
+              <span id="citationCount">0</span>
+              <p>Citations</p>
+            </div>
           </div>
-          <div id="network" class="network-canvas"></div>
-        </section>
 
-        <aside class="details-panel">
-          <h2>Details</h2>
-          <div id="detailsCard" class="details-card">
-            Click a node to inspect the paper and open the source link.
+          <div class="tabs" aria-label="Result filters">
+            <button type="button" class="tab-button active" data-tab="all">All</button>
+            <button type="button" class="tab-button" data-tab="preprints">Preprints</button>
+            <button type="button" class="tab-button" data-tab="published">Published</button>
+            <button type="button" class="tab-button" data-tab="open">Open access</button>
           </div>
-        </aside>
+
+          <div id="networkPanel" class="network-panel" hidden>
+            <div class="network-toolbar">
+              <span id="networkSummary" class="network-summary">Switch to Network after search to connect papers by abstract similarity.</span>
+            </div>
+            <div id="networkCanvas" class="network-canvas"></div>
+          </div>
+
+          <div id="papersPanel">
+            <div id="emptyState" class="empty-state">
+              No results yet. Search with focused keywords.
+            </div>
+            <div id="resultsList" class="results-list"></div>
+          </div>
+        </section>
       </main>
     </div>
   </body>
